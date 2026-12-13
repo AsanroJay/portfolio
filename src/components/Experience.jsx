@@ -12,6 +12,14 @@ function Job({ job }) {
   return (
     <article ref={ref} className="grid gap-8 border-t border-faint py-14 md:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] md:gap-16 md:py-20">
       <div className="md:sticky md:top-24 md:self-start">
+        {job.logo && (
+          <img
+            src={`${import.meta.env.BASE_URL}${job.logo.src}`}
+            alt={`${job.company} logo`}
+            className={`mb-6 w-auto ${job.logo.shape === 'round' ? 'h-28' : 'h-9'}`}
+            loading="lazy"
+          />
+        )}
         <p className="text-[15px] font-medium text-muted">{job.period}</p>
         <h3 className="mt-3 text-[clamp(1.7rem,3vw,2.4rem)] font-semibold leading-[1.08] tracking-[-0.02em]">
           {job.company}

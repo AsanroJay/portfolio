@@ -5,11 +5,12 @@ export const profile = {
   shortName: 'Asanro',
   role: 'Software engineer, game designer and NLP researcher',
   location: 'Mandaluyong, Metro Manila',
-  email: 'ajmansukhani.ajm@gmail.com',
+  email: 'asanro_mansukhani@dlsu.edu.ph',
   github: 'https://github.com/AsanroJay',
   linkedin: 'https://www.linkedin.com/in/asanro-jay-mansukhani-602b303a5/',
   // Optional: drop your CV into /public as resume.pdf and set this to 'resume.pdf'
   resume: null,
+  photo: 'me.png', // cut-out portrait in /public
 }
 
 // The scroll-revealed statement under the hero
@@ -19,6 +20,7 @@ export const statement =
 export const experience = [
   {
     company: 'Manulife IT Delivery Center Asia',
+    logo: { src: 'projects/logos/manulife.png', shape: 'wide' },
     role: 'Full Stack Engineer Intern',
     period: 'Sep 2026 – Present',
     location: 'Makati, Philippines',
@@ -31,6 +33,7 @@ export const experience = [
   },
   {
     company: "Little Flower's Performing Arts Academy",
+    logo: { src: 'projects/logos/lfpaa.png', shape: 'round' },
     role: 'Freelance Web Developer',
     period: '2024 – Present',
     location: 'Remote',
@@ -55,7 +58,7 @@ export const projects = [
     title: 'Tadhana: Baraha ng Huling Babaylan',
     titleImage: 'projects/tadhana/ui/title-card.png',
     year: '2025',
-    tagline: 'A roguelike deckbuilder rooted in Philippine mythology, inspired by Slay the Spire and made using the Godot Engine.',
+    tagline: 'A roguelike deckbuilder rooted in Philippine mythology, inspired by Slay the Spire.',
     stack: ['Godot', 'GDScript'],
     accent: '#f3c969',
     hint: 'Drag a card up or click it to play. Press End Turn when you run out of mana.',
