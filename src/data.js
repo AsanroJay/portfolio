@@ -5,7 +5,7 @@ export const profile = {
   shortName: 'Asanro',
   role: 'Software engineer, game designer and NLP researcher',
   location: 'Mandaluyong, Metro Manila',
-  email: 'asanro_mansukhani@dlsu.edu.ph',
+  email: 'ajmansukhani.ajm@gmail.com',
   github: 'https://github.com/AsanroJay',
   linkedin: 'https://www.linkedin.com/in/asanro-jay-mansukhani-602b303a5/',
   // Optional: drop your CV into /public as resume.pdf and set this to 'resume.pdf'
@@ -49,14 +49,17 @@ export const experience = [
 // Add `link: 'https://github.com/AsanroJay/<repo>'` to show a repository link.
 export const projects = [
   {
-    id: 'deckbuilder',
-    art: 'cards',
-    title: 'Deckbuilder Roguelike',
+    id: 'tadhana',
+    art: 'battle',
+    wide: true, // gets a wider card so the combat demo has room
+    title: 'Tadhana: Baraha ng Huling Babaylan',
+    titleImage: 'projects/tadhana/ui/title-card.png',
     year: '2025',
-    tagline: 'A turn-based card battler inspired by Slay the Spire.',
+    tagline: 'A roguelike deckbuilder rooted in Philippine mythology, inspired by Slay the Spire and made using the Godot Engine.',
     stack: ['Godot', 'GDScript'],
-    accent: '#a78bfa',
-    hint: 'Hover the hand to fan the cards.',
+    accent: '#f3c969',
+    hint: 'Drag a card up or click it to play. Press End Turn when you run out of mana.',
+    // credit: 'Art by …',
     points: [
       'Core architecture for turn-based combat, deck management, status effects and progression.',
       'Procedurally generated maps with branching paths, shops, events and randomized encounters.',

@@ -1,75 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import BattleScene from './BattleScene.jsx'
 
 const spring = { type: 'spring', stiffness: 260, damping: 24 }
-
-/* ---------- Deckbuilder: a hand of cards that fans out ---------- */
-
-const hand = [
-  { name: 'Strike', cost: 1, glyph: 'M14 34 L34 14 M28 14 h6 v6 M18 26 l4 4' },
-  { name: 'Guard', cost: 1, glyph: 'M24 12 l10 4 v8 c0 7 -5 11 -10 13 c-5 -2 -10 -6 -10 -13 v-8 z' },
-  { name: 'Focus', cost: 0, glyph: 'M10 24 c6 -9 22 -9 28 0 c-6 9 -22 9 -28 0 z M24 20 a4 4 0 1 0 0.01 0' },
-  { name: 'Ember', cost: 2, glyph: 'M24 10 c4 7 10 10 10 18 a10 10 0 0 1 -20 0 c0 -5 3 -7 5 -10 c1 4 3 5 5 5 c-2 -5 -2 -9 0 -13 z' },
-  { name: 'Draw', cost: 1, glyph: 'M14 16 h16 v20 h-16 z M18 12 h16 v20' },
-]
-
-function Cards({ accent }) {
-  const [open, setOpen] = useState(false)
-  const [lifted, setLifted] = useState(null)
-  const mid = (hand.length - 1) / 2
-
-  return (
-    <div
-      className="absolute inset-0 flex items-end justify-center pb-[22%]"
-      onPointerEnter={(e) => e.pointerType === 'mouse' && setOpen(true)}
-      onPointerLeave={(e) => {
-        if (e.pointerType !== 'mouse') return
-        setOpen(false)
-        setLifted(null)
-      }}
-      onPointerUp={(e) => e.pointerType !== 'mouse' && setOpen((o) => !o)}
-    >
-      <div className="relative h-[150px] w-[106px]">
-        {hand.map((c, i) => {
-          const d = i - mid
-          const isLifted = lifted === i
-          return (
-            <motion.button
-              key={c.name}
-              type="button"
-              aria-label={`${c.name} card, costs ${c.cost}`}
-              onPointerEnter={(e) => e.pointerType === 'mouse' && setLifted(i)}
-              onFocus={() => {
-                setOpen(true)
-                setLifted(i)
-              }}
-              className="absolute inset-0 origin-bottom cursor-pointer rounded-[14px] border bg-[#1c1b22] p-2.5 text-left shadow-2xl"
-              style={{ borderColor: isLifted ? accent : 'rgba(255,255,255,0.12)', zIndex: isLifted ? 10 : i }}
-              animate={{
-                rotate: isLifted ? 0 : d * (open ? 11 : 5),
-                x: d * (open ? 74 : 14),
-                y: isLifted ? -46 : Math.abs(d) * (open ? 14 : 4),
-                scale: isLifted ? 1.1 : 1,
-              }}
-              transition={spring}
-            >
-              <span
-                className="flex h-6 w-6 items-center justify-center rounded-full text-[12px] font-semibold text-black"
-                style={{ background: accent }}
-              >
-                {c.cost}
-              </span>
-              <svg viewBox="0 0 48 48" className="mx-auto mt-3 h-12 w-12" fill="none" stroke={accent} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <path d={c.glyph} />
-              </svg>
-              <span className="absolute bottom-3 left-0 right-0 text-center text-[12px] font-semibold text-white/90">{c.name}</span>
-            </motion.button>
-          )
-        })}
-      </div>
-    </div>
-  )
-}
 
 /* ---------- Distributed DB: three nodes, crash one and it recovers from its log ---------- */
 
@@ -408,9 +341,9 @@ function Grid({ accent }) {
   )
 }
 
-const kinds = { cards: Cards, nodes: Nodes, schema: Schema, chart: Chart, grid: Grid }
+const kinds = { battle: BattleScene, nodes: Nodes, schema: Schema, chart: Chart, grid: Grid }
 
-export default function ProjectArt({ kind, accent }) {
+export default function ProjectArt({ kind, accent, hint }) {
   const Art = kinds[kind]
-  return Art ? <Art accent={accent} /> : null
+  return Art ? <Art accent={accent} hint={hint} /> : null
 }

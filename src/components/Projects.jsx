@@ -4,41 +4,78 @@ import { projects } from '../data.js'
 import ProjectArt from './ProjectArt.jsx'
 import Reveal from './Reveal.jsx'
 
-function ProjectCard({ p, index }) {
+function ProjectInfo({ p }) {
+  return (
+    <>
+      <p className="text-[14px] font-medium" style={{ color: p.accent }}>
+        {p.year}
+      </p>
+      {p.titleImage ? (
+        <h3 className="mt-3">
+          <img
+            src={`${import.meta.env.BASE_URL}${p.titleImage}`}
+            alt={p.title}
+            className="w-full max-w-[250px] [@media(max-height:820px)]:max-w-[190px]"
+            loading="lazy"
+          />
+        </h3>
+      ) : (
+        <h3 className="mt-3 text-[clamp(1.9rem,3.4vw,3rem)] font-semibold leading-[1.04] tracking-[-0.025em]">{p.title}</h3>
+      )}
+      <p className="mt-4 max-w-[40ch] text-[17px] leading-relaxed text-white/70">{p.tagline}</p>
+      <ul className="mt-6 space-y-2.5 text-[15px] leading-relaxed text-white/85 [@media(max-height:720px)]:hidden">
+        {p.points.map((pt) => (
+          <li key={pt} className="flex gap-3">
+            <span className="mt-[0.6em] h-1 w-1 shrink-0 rounded-full" style={{ background: p.accent }} />
+            <span>{pt}</span>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-8 text-[13px] text-white/55">
+        {p.stack.map((s) => (
+          <span key={s}>{s}</span>
+        ))}
+        {p.link && (
+          <a href={p.link} target="_blank" rel="noreferrer" className="ml-auto font-medium hover:underline" style={{ color: p.accent }}>
+            View code
+          </a>
+        )}
+        {p.credit && <span className="w-full text-white/40">{p.credit}</span>}
+      </div>
+    </>
+  )
+}
+
+function ProjectCard({ p }) {
+  // A game gets its own card at the game's real 16:9 shape, after a card for the write-up
+  if (p.wide) {
+    return (
+      <>
+        <article
+          aria-label={p.title}
+          className="flex h-full w-full shrink-0 flex-col overflow-hidden rounded-[28px] bg-night-2 p-8 text-white md:w-[380px] md:p-10"
+        >
+          <ProjectInfo p={p} />
+        </article>
+        <div
+          className="relative aspect-video w-full shrink-0 self-center overflow-hidden rounded-[28px] bg-black md:w-[min(calc(100vw-2.5rem),calc(min(76svh,640px)*16/9))]"
+        >
+          <ProjectArt kind={p.art} accent={p.accent} hint={p.hint} />
+        </div>
+      </>
+    )
+  }
+
   return (
     <article
       aria-label={p.title}
-      className="grid h-full w-full shrink-0 overflow-hidden rounded-[28px] bg-night-2 text-white md:w-[min(86vw,1080px)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]"
+      className="grid h-full w-full shrink-0 overflow-hidden rounded-[28px] bg-night-2 text-white md:w-[min(86vw,1080px)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:grid-rows-[minmax(0,1fr)]"
     >
-      <div className="flex flex-col p-8 md:p-12">
-        <p className="text-[14px] font-medium" style={{ color: p.accent }}>
-          {p.year}
-        </p>
-        <h3 className="mt-3 text-[clamp(1.9rem,3.4vw,3rem)] font-semibold leading-[1.04] tracking-[-0.025em]">
-          {p.title}
-        </h3>
-        <p className="mt-4 max-w-[40ch] text-[17px] leading-relaxed text-white/70">{p.tagline}</p>
-        <ul className="mt-6 space-y-2.5 text-[15px] leading-relaxed text-white/85">
-          {p.points.map((pt) => (
-            <li key={pt} className="flex gap-3">
-              <span className="mt-[0.6em] h-1 w-1 shrink-0 rounded-full" style={{ background: p.accent }} />
-              <span>{pt}</span>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-8 text-[13px] text-white/55">
-          {p.stack.map((s) => (
-            <span key={s}>{s}</span>
-          ))}
-          {p.link && (
-            <a href={p.link} target="_blank" rel="noreferrer" className="ml-auto font-medium hover:underline" style={{ color: p.accent }}>
-              View code
-            </a>
-          )}
-        </div>
+      <div className="flex min-h-0 flex-col overflow-hidden p-8 md:p-12">
+        <ProjectInfo p={p} />
       </div>
       <div className="relative min-h-[380px] border-t border-white/5 bg-black/40 md:border-t-0 md:border-l">
-        <ProjectArt kind={p.art} accent={p.accent} index={index} />
+        <ProjectArt kind={p.art} accent={p.accent} hint={p.hint} />
         <p className="pointer-events-none absolute bottom-4 left-0 right-0 text-center text-[12px] text-white/40">{p.hint}</p>
       </div>
     </article>
@@ -89,8 +126,8 @@ function HorizontalGallery() {
           style={{ x }}
           className="flex h-[min(76svh,640px)] w-max gap-6 pl-[max(1.25rem,calc((100vw-1080px)/2))] pr-[max(1.25rem,calc((100vw-1080px)/2))]"
         >
-          {projects.map((p, i) => (
-            <ProjectCard key={p.id} p={p} index={i} />
+          {projects.map((p) => (
+            <ProjectCard key={p.id} p={p} />
           ))}
         </motion.div>
         <div className="mx-auto mt-8 h-[3px] w-40 overflow-hidden rounded-full bg-white/15" aria-hidden>
@@ -123,8 +160,8 @@ export default function Projects() {
         </div>
       ) : (
         <div className="mx-auto mt-14 flex max-w-[1080px] flex-col gap-6 px-5 pb-24">
-          {projects.map((p, i) => (
-            <ProjectCard key={p.id} p={p} index={i} />
+          {projects.map((p) => (
+            <ProjectCard key={p.id} p={p} />
           ))}
         </div>
       )}
