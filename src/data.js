@@ -1,0 +1,166 @@
+// All the site's content lives here. Edit this file to update the portfolio.
+
+export const profile = {
+  name: 'Asanro Jay Mansukhani',
+  shortName: 'Asanro',
+  role: 'Software engineer, game designer and NLP researcher',
+  location: 'Mandaluyong, Metro Manila',
+  email: 'asanro_mansukhani@dlsu.edu.ph',
+  github: 'https://github.com/AsanroJay',
+  linkedin: 'https://www.linkedin.com/in/asanro-jay-mansukhani-602b303a5/',
+  // Optional: drop your CV into /public as resume.pdf and set this to 'resume.pdf'
+  resume: null,
+}
+
+// The scroll-revealed statement under the hero
+export const statement =
+  "I'm a computer science student at De La Salle University. I build backend services at Manulife, ship production web apps for real clients, design games in Godot, and research how machines read Philippine languages."
+
+export const experience = [
+  {
+    company: 'Manulife IT Delivery Center Asia',
+    role: 'Full Stack Engineer Intern',
+    period: 'Sep 2026 – Present',
+    location: 'Makati, Philippines',
+    stack: ['Java', 'Spring Boot', 'Microservices', 'Jenkins', 'Azure'],
+    points: [
+      'Contribute to backend development of an enterprise customer service application serving thousands of users across multiple Asian markets.',
+      'Develop and maintain backend services using Java and Spring Boot within a microservices architecture.',
+      'Work with Jenkins and Microsoft Azure to support CI/CD pipelines and cloud-based application deployment.',
+    ],
+  },
+  {
+    company: "Little Flower's Performing Arts Academy",
+    role: 'Freelance Web Developer',
+    period: '2024 – Present',
+    location: 'Remote',
+    stack: ['Full stack', 'Auth', 'CMS', 'Deployment'],
+    link: { label: 'Visit lfpaa.com', href: 'https://lfpaa.com' },
+    points: [
+      'Designed, developed, and deployed a production web application for a performing arts academy serving students, parents, and administrative staff.',
+      'Implemented role-based authentication and content management features for administrative users.',
+      'Built a public-facing website with contact functionality and school information to improve online accessibility.',
+      'Maintain the production application through ongoing feature enhancements, bug fixes, and deployment support.',
+    ],
+  },
+]
+
+// `art` picks the interactive illustration in ProjectArt.jsx
+// Add `link: 'https://github.com/AsanroJay/<repo>'` to show a repository link.
+export const projects = [
+  {
+    id: 'deckbuilder',
+    art: 'cards',
+    title: 'Deckbuilder Roguelike',
+    year: '2025',
+    tagline: 'A turn-based card battler inspired by Slay the Spire.',
+    stack: ['Godot', 'GDScript'],
+    accent: '#a78bfa',
+    hint: 'Hover the hand to fan the cards.',
+    points: [
+      'Core architecture for turn-based combat, deck management, status effects and progression.',
+      'Procedurally generated maps with branching paths, shops, events and randomized encounters.',
+      'Animated card hovers, drag-to-play, combat HUD and inventory screens.',
+    ],
+  },
+  {
+    id: 'distributed',
+    art: 'nodes',
+    title: 'Distributed IMDb Database',
+    year: '2025',
+    tagline: 'Three replicated nodes that survive crashes and keep their data consistent.',
+    stack: ['Node.js', 'Express', 'MySQL', 'Proxmox'],
+    accent: '#f5b83d',
+    hint: 'Click a node to crash it and watch it recover.',
+    points: [
+      'Horizontal fragmentation with asynchronous replication across three nodes.',
+      'ACID transactions with configurable isolation levels and a custom global lock.',
+      'Write-ahead commit log replays missed updates after node failures.',
+      'Deployed and stress-tested on Proxmox virtual machines.',
+    ],
+  },
+  {
+    id: 'warehouse',
+    art: 'schema',
+    title: 'IMDb Data Warehouse',
+    year: '2025',
+    tagline: 'A snowflake-schema warehouse and OLAP reports built from millions of IMDb records.',
+    stack: ['PostgreSQL', 'SQL', 'ETL', 'OLAP', 'Jupyter'],
+    accent: '#34d399',
+    hint: 'Hover a dimension to trace its joins.',
+    points: [
+      'Snowflake schema modelling titles, genres, ratings and crew.',
+      'SQL ETL pipeline turning raw dumps into an analytics-ready warehouse.',
+      'CUBE, ROLLUP, slice, dice, pivot and drill-down reports.',
+    ],
+  },
+  {
+    id: 'critic',
+    art: 'chart',
+    title: 'Nintendo Critic Score Analysis',
+    year: '2024',
+    tagline: 'What actually moves a Metacritic score? EDA and hypothesis testing on Nintendo titles.',
+    stack: ['Python', 'Pandas', 'Matplotlib', 'Jupyter'],
+    accent: '#ff5a5f',
+    hint: 'Click the chart to draw a new sample.',
+    points: [
+      'Exploratory data analysis on Metacritic data.',
+      'Hypothesis testing to isolate factors that influence critic scores.',
+      'Visualizations that communicate the findings.',
+    ],
+  },
+  {
+    id: 'explorer',
+    art: 'grid',
+    title: 'Evolution Explorer',
+    year: '2023',
+    tagline: 'A Pokémon-inspired overworld game with terrain-based encounters and evolutions.',
+    stack: ['Java', 'Swing'],
+    accent: '#4cc9f0',
+    hint: 'Click a tile to walk. Tall grass hides creatures.',
+    points: [
+      'Matrix-based overworld with player navigation between areas.',
+      'Random encounters weighted by terrain zone.',
+      'Inventory and evolution system that merges duplicates into higher forms.',
+    ],
+  },
+]
+
+export const research = [
+  {
+    status: 'Accepted for poster presentation',
+    title: 'Evaluating Orthographic Similarity Metrics and Hierarchical Clustering in Philippine Languages Using Character Trigrams',
+    authors: 'A. J. Mansukhani and L. C. Perdon',
+    venue: 'AI in Language Research International Conference (AILRIC), Cebu, August 27–28, 2026',
+  },
+  {
+    status: 'Undergraduate thesis, in progress',
+    title: 'Ga Bugalbugal Ka No? Benchmarking LLM Sarcasm Detection in Bisaya Online Discourse',
+    authors: 'S. G. Kabiling, A. J. Mansukhani, H. Marucot and L. C. Perdon',
+    venue: 'Department of Computer Studies, De La Salle University, May 2026 – Feb 2027',
+  },
+]
+
+export const skills = [
+  { group: 'Languages', items: ['JavaScript', 'Python', 'Java', 'C / C++', 'GDScript', 'C#'] },
+  { group: 'Web', items: ['React', 'Node.js', 'Express', 'Spring Boot', 'Tailwind', 'REST APIs', 'EJS', 'Handlebars', 'Bootstrap'] },
+  { group: 'Data and ML', items: ['Pandas', 'NumPy', 'scikit-learn', 'Matplotlib', 'Selenium', 'BeautifulSoup', 'Jupyter'] },
+  { group: 'Databases', items: ['PostgreSQL', 'MySQL', 'MongoDB'] },
+  { group: 'Games', items: ['Godot', 'Unity'] },
+  { group: 'Tools', items: ['Git', 'GitHub', 'Jenkins', 'Azure', 'Figma', 'VS Code'] },
+]
+
+export const education = [
+  {
+    school: 'De La Salle University',
+    degree: 'B.S. Computer Science, major in Software Technology, minor in Game Design',
+    period: 'Expected Aug 2027',
+    note: "Dean's First Honors List, Terms 1 and 3, AY 2025–2026",
+  },
+  {
+    school: 'University of Santo Tomas',
+    degree: 'Senior High School, Accountancy, Business and Management',
+    period: '2019 – 2021',
+    note: 'With Honors',
+  },
+]
