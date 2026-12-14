@@ -18,12 +18,12 @@ export const statement = `I'm a builder at heart.
 
 A Computer Science student specializing in Software Technology with a minor in Game Design, I enjoy exploring ideas and bringing them to life through code. I'm less attached to particular languages or frameworks and more interested in what I can create with them.
 
-Lately, I've been exploring NLP, with a focus on low-resource languages and making language technology more inclusive.`;
+Lately, I've been exploring NLP, with a focus on low-resource languages and making language technology more inclusive.`
 
 export const experience = [
   {
     company: 'Manulife IT Delivery Center Asia',
-    logo: { src: 'projects/logos/manulife.png', shape: 'wide' },
+    logo: { src: 'logos/manulife.png', shape: 'wide' },
     role: 'Full Stack Engineer Intern',
     period: 'Sep 2026 – Present',
     location: 'Makati, Philippines',
@@ -36,7 +36,7 @@ export const experience = [
   },
   {
     company: "Little Flower's Performing Arts Academy",
-    logo: { src: 'projects/logos/lfpaa.png', shape: 'round' },
+    logo: { src: 'logos/lfpaa.png', shape: 'round' },
     role: 'Freelance Web Developer',
     period: '2024 – Present',
     location: 'Remote',
@@ -54,6 +54,27 @@ export const experience = [
 // `art` picks the interactive illustration in ProjectArt.jsx
 // Add `link: 'https://github.com/AsanroJay/<repo>'` to show a repository link.
 export const projects = [
+  {
+    id: 'sarcasmscope',
+    art: 'annotate',
+    wide: true, // gets its own large demo card, like Tadhana
+    tallOnMobile: true,
+    title: 'SarcasmScope',
+    year: '2026',
+    tagline:
+      'The data platform behind our thesis: Cebuano speakers contribute, verify and annotate sarcastic Bisaya text for an LLM benchmark dataset.',
+    stack: ['React', 'TypeScript', 'Node.js', 'Tailwind', 'Supabase'],
+    accent: '#dfe9a0',
+    live: 'https://bugalbugalab.pages.dev',
+    hint: 'A working copy of the Annotate page. Nothing you enter is saved.',
+    points: [
+      'One app for data elicitation, translation verification, crowdsourcing and sarcasm annotation.',
+      'A six-dimension annotation rubric for bugalbugal, with an English and Bisaya interface.',
+      'Supabase auth and access control, drafts that survive navigation, a three-annotator cap per post, and points, streaks and a leaderboard.',
+    ],
+    // Posts shown in the portfolio demo. Add more { id, text } entries to let visitors annotate several.
+    demoPosts: [{ id: 'b7755e8c-4bf1-4621-a95d-ecfa4face624', text: 'stress rana, naa tay mga pangandoy' }],
+  },
   {
     id: 'tadhana',
     art: 'battle',
@@ -137,16 +158,30 @@ export const projects = [
 
 export const research = [
   {
-    status: 'Accepted for poster presentation',
+    featured: true,
+    status: 'Accepted and presented as a poster',
     title: 'Evaluating Orthographic Similarity Metrics and Hierarchical Clustering in Philippine Languages Using Character Trigrams',
     authors: 'A. J. Mansukhani and L. C. Perdon',
     venue: 'AI in Language Research International Conference (AILRIC), Cebu, August 27–28, 2026',
+    // Replace this file with the full-resolution poster, keeping the same name
+    poster: 'research/ailric-poster.jpg',
+    summary:
+      'Can spelling alone show how Philippine languages are related? We compared the character trigrams of eight languages with four similarity measures, clustered them into family trees, and checked each tree against the Ethnologue classification. Simple set-overlap measures matched it best, which points to a cheap, data-light way to map relationships between low-resource languages.',
+    highlights: [
+      { value: '0.5942', label: 'Closest match to the Ethnologue tree (CPCC), from Dice/Overlap with single linkage' },
+      { value: '0.770', label: 'Cebuano and Hiligaynon, the most similar pair' },
+      { value: '8', label: 'Philippine languages compared' },
+    ],
+    languages: ['Cebuano', 'Hiligaynon', 'Waray', 'Tagalog', 'Bikol', 'Kapampangan', 'Ilocano', 'Pangasinense'],
   },
   {
     status: 'Undergraduate thesis, in progress',
     title: 'Ga Bugalbugal Ka No? Benchmarking LLM Sarcasm Detection in Bisaya Online Discourse',
     authors: 'S. G. Kabiling, A. J. Mansukhani, H. Marucot and L. C. Perdon',
     venue: 'Department of Computer Studies, De La Salle University, May 2026 – Feb 2027',
+    summary:
+      'A benchmark for how well large language models recognise sarcasm in Bisaya social media posts, built on a dataset gathered from Cebuano speakers.',
+    related: { label: 'See SarcasmScope, the app collecting the data', href: '#projects' },
   },
 ]
 
