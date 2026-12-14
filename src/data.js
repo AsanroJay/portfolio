@@ -18,12 +18,12 @@ export const statement = `I'm a builder at heart.
 
 A Computer Science student specializing in Software Technology with a minor in Game Design, I enjoy exploring ideas and bringing them to life through code. I'm less attached to particular languages or frameworks and more interested in what I can create with them.
 
-Lately, I've been exploring NLP, with a focus on low-resource languages and making language technology more inclusive.`;
+Lately, I've been exploring NLP, with a focus on low-resource languages and making language technology more inclusive.`
 
 export const experience = [
   {
     company: 'Manulife IT Delivery Center Asia',
-    logo: { src: 'projects/logos/manulife.png', shape: 'wide' },
+    logo: { src: 'logos/manulife.png', shape: 'wide' },
     role: 'Full Stack Engineer Intern',
     period: 'Sep 2026 – Present',
     location: 'Makati, Philippines',
@@ -36,7 +36,7 @@ export const experience = [
   },
   {
     company: "Little Flower's Performing Arts Academy",
-    logo: { src: 'projects/logos/lfpaa.png', shape: 'round' },
+    logo: { src: 'logos/lfpaa.png', shape: 'round' },
     role: 'Freelance Web Developer',
     period: '2024 – Present',
     location: 'Remote',
@@ -54,6 +54,26 @@ export const experience = [
 // `art` picks the interactive illustration in ProjectArt.jsx
 // Add `link: 'https://github.com/AsanroJay/<repo>'` to show a repository link.
 export const projects = [
+  {
+    id: 'sarcasmscope',
+    art: 'annotate',
+    wide: true, // gets its own large demo card, like Tadhana
+    tallOnMobile: true,
+    title: 'SarcasmScope',
+    year: '2026',
+    tagline:
+      'The data platform behind our thesis: Cebuano speakers contribute, verify and annotate sarcastic Bisaya text for an LLM benchmark dataset.',
+    stack: ['React', 'TypeScript', 'Node.js', 'Tailwind', 'Supabase'],
+    accent: '#dfe9a0',
+    live: 'https://bugalbugalab.pages.dev',
+    hint: 'A working copy of the Annotate page. Nothing you enter is saved.',
+    points: [
+      'One app for data elicitation, translation verification, crowdsourcing and sarcasm annotation.',
+      'A six-dimension annotation rubric for bugalbugal, with an English and Bisaya interface.',
+    ],
+    // Posts shown in the portfolio demo. Add more { id, text } entries to let visitors annotate several.
+    demoPosts: [{ id: 'b7755e8c-4bf1-4621-a95d-ecfa4face624', text: 'stress rana, naa tay mga pangandoy' }],
+  },
   {
     id: 'tadhana',
     art: 'battle',
