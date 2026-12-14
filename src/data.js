@@ -70,6 +70,7 @@ export const projects = [
     points: [
       'One app for data elicitation, translation verification, crowdsourcing and sarcasm annotation.',
       'A six-dimension annotation rubric for bugalbugal, with an English and Bisaya interface.',
+      'Supabase auth and access control, drafts that survive navigation, a three-annotator cap per post, and points, streaks and a leaderboard.',
     ],
     // Posts shown in the portfolio demo. Add more { id, text } entries to let visitors annotate several.
     demoPosts: [{ id: 'b7755e8c-4bf1-4621-a95d-ecfa4face624', text: 'stress rana, naa tay mga pangandoy' }],
@@ -157,16 +158,30 @@ export const projects = [
 
 export const research = [
   {
-    status: 'Accepted for poster presentation',
+    featured: true,
+    status: 'Accepted and presented as a poster',
     title: 'Evaluating Orthographic Similarity Metrics and Hierarchical Clustering in Philippine Languages Using Character Trigrams',
     authors: 'A. J. Mansukhani and L. C. Perdon',
     venue: 'AI in Language Research International Conference (AILRIC), Cebu, August 27–28, 2026',
+    // Replace this file with the full-resolution poster, keeping the same name
+    poster: 'research/ailric-poster.jpg',
+    summary:
+      'Can spelling alone show how Philippine languages are related? We compared the character trigrams of eight languages with four similarity measures, clustered them into family trees, and checked each tree against the Ethnologue classification. Simple set-overlap measures matched it best, which points to a cheap, data-light way to map relationships between low-resource languages.',
+    highlights: [
+      { value: '0.5942', label: 'Closest match to the Ethnologue tree (CPCC), from Dice/Overlap with single linkage' },
+      { value: '0.770', label: 'Cebuano and Hiligaynon, the most similar pair' },
+      { value: '8', label: 'Philippine languages compared' },
+    ],
+    languages: ['Cebuano', 'Hiligaynon', 'Waray', 'Tagalog', 'Bikol', 'Kapampangan', 'Ilocano', 'Pangasinense'],
   },
   {
     status: 'Undergraduate thesis, in progress',
     title: 'Ga Bugalbugal Ka No? Benchmarking LLM Sarcasm Detection in Bisaya Online Discourse',
     authors: 'S. G. Kabiling, A. J. Mansukhani, H. Marucot and L. C. Perdon',
     venue: 'Department of Computer Studies, De La Salle University, May 2026 – Feb 2027',
+    summary:
+      'A benchmark for how well large language models recognise sarcasm in Bisaya social media posts, built on a dataset gathered from Cebuano speakers.',
+    related: { label: 'See SarcasmScope, the app collecting the data', href: '#projects' },
   },
 ]
 
