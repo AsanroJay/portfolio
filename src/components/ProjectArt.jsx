@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import BattleScene from './BattleScene.jsx'
+import SarcasmScopeDemo from './SarcasmScopeDemo.jsx'
 
 const spring = { type: 'spring', stiffness: 260, damping: 24 }
 
@@ -341,9 +342,9 @@ function Grid({ accent }) {
   )
 }
 
-const kinds = { battle: BattleScene, nodes: Nodes, schema: Schema, chart: Chart, grid: Grid }
+const kinds = { battle: BattleScene, annotate: SarcasmScopeDemo, nodes: Nodes, schema: Schema, chart: Chart, grid: Grid }
 
-export default function ProjectArt({ kind, accent, hint }) {
+export default function ProjectArt({ kind, accent, hint, project }) {
   const Art = kinds[kind]
-  return Art ? <Art accent={accent} hint={hint} /> : null
+  return Art ? <Art accent={accent} hint={hint} posts={project?.demoPosts} live={project?.live} /> : null
 }

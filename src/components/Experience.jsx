@@ -63,7 +63,7 @@ function Job({ job }) {
 
 export default function Experience() {
   return (
-    <section id="work" className="bg-mist px-5 pt-28 pb-20 md:pt-36">
+    <section id="work" data-scroll-stop className="bg-mist px-5 pt-28 pb-20 md:pt-36">
       <div className="mx-auto max-w-[1080px]">
         <Reveal as="h2" className="display mb-14 text-[clamp(3rem,8vw,6.5rem)] font-semibold">
           Where I've worked.
