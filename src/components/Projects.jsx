@@ -154,7 +154,7 @@ function HorizontalGallery() {
   const bar = useTransform(scrollYProgress, [0, 1], ['0%', '100%'])
 
   return (
-    <div ref={section} style={{ height: `calc(100svh + ${distance}px)` }} className="relative" data-scroll-stop>
+    <div ref={section} style={{ height: `calc(100svh + ${distance}px)` }} className="relative">
       <div className="sticky top-0 flex h-svh flex-col justify-center overflow-hidden">
         <motion.div
           ref={track}
@@ -179,7 +179,7 @@ export default function Projects() {
   const pinned = desktop && !reduce
 
   return (
-    <section id="projects" data-scroll-stop className="bg-night pt-28 text-white md:pt-36">
+    <section id="projects" className="bg-night pt-28 text-white md:pt-36">
       <div className="mx-auto max-w-[1080px] px-5">
         <Reveal as="h2" className="display text-[clamp(3rem,8vw,6.5rem)] font-semibold">
           Things I've built.

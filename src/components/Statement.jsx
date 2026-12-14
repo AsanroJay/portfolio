@@ -26,7 +26,7 @@ export default function Statement() {
   let index = 0 // running word count, so the reveal flows across paragraphs
 
   return (
-    <section ref={ref} className="relative h-[260svh]" aria-label="About me" data-scroll-stop>
+    <section ref={ref} className="relative h-[260svh]" aria-label="About me">
       <div className="sticky top-0 flex h-svh items-center">
         <div className="mx-auto max-w-[860px] px-5 font-semibold tracking-[-0.02em] text-ink">
           {paragraphs.map((words, pi) => (

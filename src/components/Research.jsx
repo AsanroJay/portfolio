@@ -3,7 +3,7 @@ import Reveal from './Reveal.jsx'
 
 export default function Research() {
   return (
-    <section id="research" data-scroll-stop className="px-5 py-28 md:py-40">
+    <section id="research" className="px-5 py-28 md:py-40">
       <div className="mx-auto max-w-[1080px]">
         <Reveal as="h2" className="display text-[clamp(3rem,8vw,6.5rem)] font-semibold">
           Research.

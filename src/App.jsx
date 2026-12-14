@@ -16,50 +16,7 @@ export default function App() {
   // Buttery inertial scrolling, skipped for people who prefer reduced motion
   useEffect(() => {
     if (reduce) return
-
-    let holdUntil = 0 // swallow leftover momentum right after a stop
-    let lastInput = 0 // last wheel/touch from the visitor (not nav-link scrolls)
-    let catching = false
-
-    const lenis = new Lenis({
-      lerp: 0.09,
-      anchors: { offset: -56 },
-      virtualScroll: ({ event }) => {
-        if (performance.now() < holdUntil) {
-          if (event.cancelable) event.preventDefault()
-          return false
-        }
-        lastInput = performance.now()
-        return true
-      },
-    })
-
-    // Stopping points: a hard flick that would fly past one of these glides to its top instead.
-    // Mark a section with data-scroll-stop to add one.
-    lenis.on('scroll', () => {
-      if (catching || performance.now() - lastInput > 250) return
-      const now = lenis.animatedScroll
-      const target = lenis.targetScroll
-      if (target <= now) return // only on the way down
-      const lead = window.innerHeight * 0.35
-      for (const el of document.querySelectorAll('[data-scroll-stop]')) {
-        const y = Math.round(el.getBoundingClientRect().top + window.scrollY)
-        if (now < y - 2 && target > y + lead) {
-          catching = true
-          lenis.scrollTo(y, {
-            lock: true,
-            duration: 0.9,
-            easing: (t) => 1 - Math.pow(1 - t, 4),
-            onComplete: () => {
-              holdUntil = performance.now() + 450
-              catching = false
-            },
-          })
-          break
-        }
-      }
-    })
-
+    const lenis = new Lenis({ lerp: 0.09, anchors: { offset: -56 } })
     let id
     const raf = (t) => {
       lenis.raf(t)
