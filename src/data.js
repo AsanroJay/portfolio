@@ -14,8 +14,11 @@ export const profile = {
 }
 
 // The scroll-revealed statement under the hero
-export const statement =
-  "I'm a computer science student at De La Salle University. I build backend services at Manulife, ship production web apps for real clients, design games in Godot, and research how machines read Philippine languages."
+export const statement = `I'm a builder at heart.
+
+A Computer Science student specializing in Software Technology with a minor in Game Design, I enjoy exploring ideas and bringing them to life through code. I'm less attached to particular languages or frameworks and more interested in what I can create with them.
+
+Lately, I've been exploring NLP, with a focus on low-resource languages and making language technology more inclusive.`;
 
 export const experience = [
   {
