@@ -41,7 +41,7 @@ export const experience = [
     period: '2024 – Present',
     location: 'Remote',
     stack: ['Full stack', 'Auth', 'CMS', 'Deployment'],
-    link: { label: 'Visit lfpaa.com', href: 'https://lfpaa.com' },
+    link: { label: 'Visit lfperformingarts.com', href: 'https://lfperformingarts.com' },
     points: [
       'Designed, developed, and deployed a production web application for a performing arts academy serving students, parents, and administrative staff.',
       'Implemented role-based authentication and content management features for administrative users.',
